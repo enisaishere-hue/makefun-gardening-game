@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kebun Musim — game berkebun</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <h1>Kebun Musim</h1>
+  <p class="subtitle">Tanam, siram, panen — sepuluh hari satu musim.</p>
+  <div class="stats">
+    <span class="stat">Koin: <b id="coins">40</b></span>
+    <span class="stat" id="dayLabel">Hari 1 / 10 — Musim Tanam</span>
+  </div>
+</header>
+
+<section class="calendar" aria-label="Kalender musim">
+  <span class="cal-title">Kalender musim</span>
+  <span id="calendar"></span>
+</section>
+
+<main class="layout">
+  <div class="garden-col">
+    <canvas id="gardenCanvas" width="880" height="560"></canvas>
+    <p id="toast" class="toast" aria-live="polite"></p>
+    <div class="toolbar" id="toolBar">
+      <button data-tool="bayam">1 Bayam</button>
+      <button data-tool="wortel">2 Wortel</button>
+      <button data-tool="tomat">3 Tomat</button>
+      <button data-tool="matahari">4 Bunga Matahari</button>
+      <button data-tool="labu">5 Labu</button>
+      <button data-tool="water" class="water-btn">Siram (W)</button>
+      <button id="endDayBtn" class="end-day">Akhiri Hari (Spasi)</button>
+    </div>
+    <p class="help">Klik petak: tanam benih yang dipilih, siram dengan kaleng, atau panen tanaman yang sudah matang (bertanda PANEN!). Tanah yang lembap membuat tanaman tumbuh saat hari berakhir; tanah kering tidak menumbuhkan apa-apa.</p>
+  </div>
+
+  <aside class="side">
+    <section class="panel">
+      <h2>Inventaris benih</h2>
+      <div id="seedList"></div>
+    </section>
+    <section class="panel">
+      <h2>Hasil panen</h2>
+      <div id="harvestList"></div>
+      <p class="sell-line">Nilai jual: <b><span id="sellValue">0</span> koin</b></p>
+      <button id="sellBtn" class="sell-btn">Jual Semua Panen</button>
+    </section>
+    <section class="panel howto">
+      <h2>Cara main</h2>
+      <ol>
+        <li>Pilih benih (tombol 1–5), klik petak kosong.</li>
+        <li>Pilih Siram (W), klik petak supaya tanah lembap.</li>
+        <li>Akhiri Hari (Spasi): tanaman yang disiram tumbuh.</li>
+        <li>Klik tanaman bertanda PANEN!, lalu Jual Semua Panen.</li>
+        <li>Bunga Matahari bonus +13 koin bila dipanen dalam musim.</li>
+      </ol>
+    </section>
+  </aside>
+</main>
+
+<div id="seasonOverlay" class="overlay hidden">
+  <div class="overlay-card">
+    <h2>Musim selesai!</h2>
+    <p id="seasonStats"></p>
+    <p>Koin dan benihmu terbawa ke musim berikut.</p>
+    <button id="newSeasonBtn" class="end-day">Mulai Musim Baru</button>
+  </div>
+</div>
+
+<script src="js/crops.js"></script>
+<script src="js/garden.js"></script>
+<script src="js/render.js"></script>
+<script src="js/hud.js"></script>
+<script src="js/input.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
